@@ -1,0 +1,425 @@
+:root {
+  --bg1: #ffd2e6;
+  --bg2: #ffe9f2;
+  --ink: #4a2036;
+  --muted: rgba(74, 32, 54, 0.72);
+  --pink: #ff5aa5;
+  --berry: #ff3b6b;
+  --paper: #fff7fb;
+  --paper2: #fff1f8;
+  --shadow: 0 22px 70px rgba(74, 32, 54, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  overflow-x: hidden;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  background:
+    radial-gradient(1200px 900px at 18% 18%, rgba(255, 90, 165, 0.26), transparent 56%),
+    radial-gradient(900px 680px at 82% 30%, rgba(255, 59, 107, 0.16), transparent 54%),
+    radial-gradient(1200px 900px at 55% 95%, rgba(255, 134, 189, 0.2), transparent 55%),
+    linear-gradient(180deg, var(--bg1), var(--bg2));
+}
+
+/* background sprinkles */
+.sprinkles {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.52;
+  filter: blur(0.15px);
+  background:
+    radial-gradient(circle at 16px 18px, rgba(255, 59, 107, 0.18) 1.2px, transparent 1.3px) 0 0 / 44px 44px,
+    radial-gradient(circle at 30px 32px, rgba(74, 32, 54, 0.08) 1px, transparent 1.1px) 0 0 / 46px 46px,
+    radial-gradient(circle at 12px 34px, rgba(255, 90, 165, 0.14) 1.1px, transparent 1.2px) 0 0 / 40px 40px;
+}
+
+.stage {
+  min-height: 100%;
+  display: grid;
+  place-items: center;
+  padding: 42px 16px 32px;
+  position: relative;
+}
+
+/* fonts */
+.hand {
+  font-family: "ZCOOL XiaoWei", "Ma Shan Zheng", "KaiTi", "STKaiti", "DFKai-SB", cursive;
+}
+.hand-title {
+  font-family: "Ma Shan Zheng", "ZCOOL XiaoWei", "KaiTi", "STKaiti", "DFKai-SB", cursive;
+}
+
+.paper {
+  width: min(920px, 94vw);
+  border-radius: 26px;
+  position: relative;
+  background:
+    radial-gradient(900px 420px at 22% 10%, rgba(255, 90, 165, 0.14), transparent 60%),
+    radial-gradient(700px 420px at 86% 16%, rgba(255, 59, 107, 0.09), transparent 62%),
+    linear-gradient(180deg, var(--paper), var(--paper2));
+  border: 1px solid rgba(255, 90, 165, 0.18);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transform: rotate(-0.4deg);
+}
+
+/* ruled paper lines */
+.paper::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      rgba(74, 32, 54, 0) 0px,
+      rgba(74, 32, 54, 0) 30px,
+      rgba(74, 32, 54, 0.06) 31px,
+      rgba(74, 32, 54, 0.06) 32px
+    );
+  opacity: 0.85;
+  mix-blend-mode: multiply;
+}
+
+.paper::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  pointer-events: none;
+  border-radius: 26px;
+  background: radial-gradient(closest-side, rgba(255, 255, 255, 0.62), transparent 70%);
+  opacity: 0.22;
+}
+
+.paper-inner {
+  position: relative;
+  padding: 46px 46px 44px;
+}
+
+@media (max-width: 560px) {
+  .paper {
+    transform: rotate(0deg);
+  }
+  .paper-inner {
+    padding: 34px 22px 34px;
+  }
+}
+
+.paper-title {
+  margin: 0 0 12px;
+  text-align: center;
+  font-size: clamp(30px, 4vw, 46px);
+  letter-spacing: 2px;
+  line-height: 1.08;
+  text-shadow: 0 10px 22px rgba(255, 90, 165, 0.14);
+}
+
+.paper-sub {
+  margin: 0 auto 18px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+  max-width: 38em;
+}
+
+.letter {
+  font-size: clamp(18px, 2.1vw, 22px);
+  line-height: 2.05;
+  letter-spacing: 0.4px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.body {
+  margin: 0;
+  margin-top: 6px;
+}
+
+.body .line {
+  display: block;
+}
+
+.body .indent {
+  text-indent: 2em;
+}
+
+.body .sign {
+  margin-top: 10px;
+  text-align: right;
+  letter-spacing: 1px;
+  font-size: clamp(20px, 2.4vw, 26px);
+}
+
+.actions {
+  margin-top: 18px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.btn {
+  appearance: none;
+  border-radius: 999px;
+  border: none;
+  padding: 9px 18px;
+  font-weight: 650;
+  letter-spacing: 0.3px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease, background 0.15s ease;
+  user-select: none;
+}
+
+.btn:focus-visible {
+  outline: 2px solid rgba(255, 90, 165, 0.6);
+  outline-offset: 2px;
+}
+
+.btn-primary {
+  color: #fff;
+  background: linear-gradient(135deg, var(--pink), var(--berry));
+  box-shadow: 0 13px 30px rgba(255, 90, 165, 0.4);
+}
+
+.btn-ghost {
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(74, 32, 54, 0.16);
+  box-shadow: 0 10px 24px rgba(74, 32, 54, 0.14);
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  filter: saturate(1.04);
+}
+
+.btn:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-pulse {
+  animation: btnPulse 1s ease-in-out infinite;
+}
+
+@keyframes btnPulse {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-1px) scale(1.02);
+  }
+}
+
+.actions-tip {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.success {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: rgba(255, 90, 165, 0.08);
+  border: 1px solid rgba(255, 90, 165, 0.26);
+  box-shadow: 0 18px 40px rgba(255, 90, 165, 0.22);
+  font-size: 14px;
+  color: rgba(74, 32, 54, 0.92);
+  display: none;
+}
+
+.success-title {
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.accepted .actions {
+  display: none;
+}
+
+.accepted .success {
+  display: block;
+}
+
+.details {
+  margin: 12px 0 0;
+  padding: 12px 14px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.62);
+  border: 1px solid rgba(74, 32, 54, 0.1);
+  box-shadow: 0 14px 34px rgba(74, 32, 54, 0.08);
+}
+
+.details .row {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 10px;
+  align-items: start;
+  padding: 6px 2px;
+}
+
+.details .k {
+  color: rgba(74, 32, 54, 0.78);
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.details .v {
+  color: rgba(74, 32, 54, 0.92);
+  word-break: break-word;
+}
+
+.map-card {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(74, 32, 54, 0.12);
+  font-size: 12px;
+  color: rgba(74, 32, 54, 0.85);
+  text-decoration: none;
+  box-shadow: 0 10px 26px rgba(74, 32, 54, 0.1);
+}
+
+.map-card-icon {
+  width: 16px;
+  height: 16px;
+  border-radius: 6px;
+  background: conic-gradient(from 200deg, #34c759, #0a84ff, #ff375f, #ff9f0a, #34c759);
+  position: relative;
+}
+
+.map-card-icon::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 4px;
+  background: #fff;
+}
+
+.signature {
+  margin-top: 14px;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+}
+
+.signature .sign {
+  font-size: clamp(20px, 2.4vw, 26px);
+  letter-spacing: 1px;
+}
+
+/* Elfland seal logo near bottom-left of paper */
+.seal {
+  position: absolute;
+  left: 22px;
+  bottom: 18px;
+  width: min(240px, 42vw);
+  opacity: 0.92;
+  transform: rotate(-2deg);
+  filter: contrast(1.05) saturate(1.05);
+}
+
+@media (max-width: 560px) {
+  .seal {
+    left: 14px;
+    bottom: 12px;
+    width: min(220px, 52vw);
+  }
+}
+
+/* Strawberry bear image */
+.bear {
+  position: fixed;
+  right: 18px;
+  bottom: -6px;
+  width: min(320px, 40vw);
+  max-width: 360px;
+  height: auto;
+  pointer-events: none;
+  filter: drop-shadow(0 26px 50px rgba(74, 32, 54, 0.26));
+  transform: rotate(1.2deg);
+}
+
+@media (max-width: 860px) {
+  .bear {
+    right: -6px;
+    width: min(260px, 44vw);
+  }
+}
+
+@media (max-width: 560px) {
+  .bear {
+    position: static;
+    width: min(320px, 70vw);
+    margin: 12px auto 0;
+    display: block;
+    transform: rotate(0deg);
+  }
+}
+
+/* small floating hearts (JS) */
+.floaty {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 14px;
+  height: 14px;
+  pointer-events: none;
+  z-index: 20;
+  opacity: 0.95;
+  transform: translate(-50%, -50%) rotate(45deg);
+  border-radius: 3px;
+  will-change: transform, opacity;
+}
+.floaty::before,
+.floaty::after {
+  content: "";
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: inherit;
+}
+.floaty::before {
+  left: -7px;
+  top: 0;
+}
+.floaty::after {
+  left: 0;
+  top: -7px;
+}
+
+.hint {
+  margin-top: 10px;
+  text-align: center;
+  color: rgba(74, 32, 54, 0.6);
+  font-size: 13px;
+}
